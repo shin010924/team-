@@ -31,5 +31,5 @@ void loop() {
 
   Serial.print("\tSound:");
   Serial.println(micMax - micMin);
-
+delay(10);
 }
