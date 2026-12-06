@@ -11,6 +11,7 @@ const int pins[4] = {
 };
 
 int minValue[4];
+int maxValue[4];
 int sensorValue[4];
 
 void setup() {
