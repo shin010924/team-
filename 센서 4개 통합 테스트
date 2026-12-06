@@ -1,0 +1,61 @@
+#define CEILING_MIC   34
+#define CEILING_PIEZO 32
+#define FLOOR_MIC     35
+#define FLOOR_PIEZO   33
+
+const int pins[4] = {
+  CEILING_MIC,
+  CEILING_PIEZO,
+  FLOOR_MIC,
+  FLOOR_PIEZO
+};
+
+int minValue[4];
+int sensorValue[4];
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);
+
+  analogSetPinAttenuation(CEILING_MIC, ADC_0db);
+  analogSetPinAttenuation(FLOOR_MIC, ADC_0db);
+
+  analogSetPinAttenuation(CEILING_PIEZO, ADC_11db);
+  analogSetPinAttenuation(FLOOR_PIEZO, ADC_11db);
+}
+
+void loop() {
+  for (int i = 0; i < 4; i++) {
+    minValue[i] = 4095;
+    maxValue[i] = 0;
+  }
+
+  unsigned long start = millis();
+
+  while (millis() - start < 100) {
+    for (int i = 0; i < 4; i++) {
+      int value = analogRead(pins[i]);
+
+      minValue[i] = min(minValue[i], value);
+      maxValue[i] = max(maxValue[i], value);
+    }
+  }
+
+  for (int i = 0; i < 4; i++) {
+    sensorValue[i] = maxValue[i] - minValue[i];
+  }
+
+  Serial.print("Ceiling_MIC:");
+  Serial.print(sensorValue[0]);
+
+  Serial.print("\tCeiling_PIEZO:");
+  Serial.print(sensorValue[1]);
+
+  Serial.print("\tFloor_MIC:");
+  Serial.print(sensorValue[2]);
+
+  Serial.print("\tFloor_PIEZO:");
+  Serial.println(sensorValue[3]);
+
+  delay(10);
+}
