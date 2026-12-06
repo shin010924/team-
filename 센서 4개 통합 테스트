@@ -57,5 +57,5 @@ void loop() {
   Serial.print("\tFloor_PIEZO:");
   Serial.println(sensorValue[3]);
 
-  delay(10);
+  delay(100);
 }
