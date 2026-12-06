@@ -1,0 +1,32 @@
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);
+}
+
+void loop() {
+  int piezoMin = 4095;
+  int piezoMax = 0;
+
+  int micMin = 4095;
+  int micMax = 0;
+
+  unsigned long start = millis();
+
+  while (millis() - start < 50) {
+    int piezo = analogRead(PIEZO_PIN);
+    int mic = analogRead(MIC_PIN);
+
+    piezoMin = min(piezoMin, piezo);
+    piezoMax = max(piezoMax, piezo);
+
+    micMin = min(micMin, mic);
+    micMax = max(micMax, mic);
+  }
+
+  Serial.print("Vibration:");
+  Serial.print(piezoMax - piezoMin);
+
+  Serial.print("\tSound:");
+  Serial.println(micMax - micMin);
+
+}
