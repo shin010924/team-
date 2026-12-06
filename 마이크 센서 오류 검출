@@ -1,0 +1,28 @@
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);
+  analogSetPinAttenuation(MIC_PIN, ADC_0db);
+}
+
+void loop() {
+  int minValue = 4095;
+  int maxValue = 0;
+
+  unsigned long start = millis();
+
+  while (millis() - start < 200) {
+    int value = analogRead(MIC_PIN);
+
+    minValue = min(minValue, value);
+    maxValue = max(maxValue, value);
+  }
+
+  Serial.print("MIN: ");
+  Serial.print(minValue);
+
+  Serial.print(" | MAX: ");
+  Serial.print(maxValue);
+
+  Serial.print(" | Sound: ");
+  Serial.println(maxValue - minValue);
+}
