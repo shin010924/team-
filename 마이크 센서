@@ -1,0 +1,16 @@
+#define MIC_PIN 34
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12);
+  pinMode(MIC_PIN, INPUT);
+}
+
+void loop() {
+  int value = analogRead(MIC_PIN);
+
+  Serial.print("Microphone: ");
+  Serial.println(value);
+
+  delay(10);
+}
